@@ -1,0 +1,52 @@
+:host {
+  display: block;
+}
+
+.search-bar {
+  background: #fff;
+  border-radius: 14px;
+  padding: 0.4rem;
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.search-bar .form-control {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  padding-left: 0.75rem;
+}
+
+.resumen-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  background: #fff;
+  border: 1px solid #dfe3e8;
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  text-align: left;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.resumen-card:hover {
+  border-color: #1f4e79;
+}
+
+.resumen-card.activo {
+  border-color: #1f4e79;
+  box-shadow: inset 0 -4px 0 #f2a900;
+}
+
+.resumen-num {
+  font: 800 1.75rem/1 'Montserrat', 'Inter', sans-serif;
+  color: #0b2239;
+}
+
+.resumen-txt {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #5c6470;
+}

@@ -1,0 +1,96 @@
+<header class="page-head">
+  <div class="container py-5">
+    <div class="row align-items-end g-4">
+      <div class="col-lg-6">
+        <p class="eyebrow mb-3">Taller mecánico</p>
+        <h1>Órdenes de servicio</h1>
+        <p class="on-dark fs-5 mb-0 mt-2">Consulta el estado de cada vehículo y registra nuevas órdenes</p>
+      </div>
+      <div class="col-lg-6">
+        <div class="search-bar" role="search">
+          <label class="visually-hidden" for="q">Buscar por placa</label>
+          <input id="q" type="search" class="form-control" placeholder="Buscar por placa (ej. ABC-123)"
+                 (input)="alEscribir($event)" (keyup.enter)="alBuscar()">
+          <button class="btn btn-dark px-4" type="button" (click)="alBuscar()">Buscar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container py-4">
+  <!-- Resumen por estado: al hacer clic se filtra la tabla -->
+  @if (resumen(); as r) {
+    <section class="row g-3 mb-4" aria-label="Resumen por estado">
+      <div class="col-6 col-md">
+        <button type="button" class="resumen-card w-100" [class.activo]="estadoFiltro() === ''"
+                (click)="filtrarPorEstado('')">
+          <span class="resumen-num">{{ total() }}</span>
+          <span class="resumen-txt">Todas</span>
+        </button>
+      </div>
+      @for (e of estados; track e) {
+        <div class="col-6 col-md">
+          <button type="button" class="resumen-card w-100" [class.activo]="estadoFiltro() === e"
+                  (click)="filtrarPorEstado(e)">
+            <span class="resumen-num">{{ r[e] }}</span>
+            <span class="resumen-txt">{{ etiqueta[e] }}</span>
+          </button>
+        </div>
+      }
+    </section>
+  }
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h5 mb-0">
+      {{ ordenes().length }} {{ ordenes().length === 1 ? 'orden' : 'órdenes' }}
+      @if (esMecanico()) { <span class="muted fw-normal">asignadas a ti</span> }
+    </h2>
+    @if (puedeCrear()) {
+      <a class="btn btn-primary" routerLink="/ordenes/nueva">+ Nueva orden</a>
+    }
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-danger" role="alert">{{ error() }}</div>
+  }
+
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th scope="col">N.° orden</th>
+            <th scope="col">Placa</th>
+            <th scope="col">Cliente</th>
+            <th scope="col">Mecánico</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Entrega estimada</th>
+            <th scope="col" class="text-end">Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (o of ordenes(); track o.id) {
+            <tr>
+              <td class="fw-semibold">{{ o.codigo }}</td>
+              <td>{{ o.placa }}</td>
+              <td>{{ o.cliente }}</td>
+              <td>{{ o.mecanico }}</td>
+              <td><app-estado-badge [estado]="o.estado" /></td>
+              <td>{{ o.fechaEstimadaEntrega | date: 'dd/MM/yyyy' }}</td>
+              <td class="text-end">
+                <a class="btn btn-outline-primary btn-sm px-3" [routerLink]="['/ordenes', o.id]">Ver</a>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="text-center muted py-5">
+                @if (cargando()) { Cargando órdenes… } @else { No hay órdenes que coincidan con la búsqueda. }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>

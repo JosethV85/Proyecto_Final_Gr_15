@@ -1,0 +1,150 @@
+/* =========================================================
+   MotorSur — tema sobre Bootstrap 5.3
+   Azul MotorSur #1F4E79 + ámbar de acento. Superficies planas, títulos geométricos.
+   (Misma idea del tema de BiblioCampus: variables de Bootstrap + clases propias.)
+   ========================================================= */
+:root {
+  --ms-blue: #1f4e79;
+  --ms-blue-dark: #143a5c;
+  --ms-blue-soft: #e6eff8;
+  --ms-amber: #f2a900;
+  --ms-ink: #141414;
+  --ms-gray: #5c6470;
+  --ms-line: #dfe3e8;
+  --ms-bg: #f4f6f9;
+
+  --bs-primary: #1f4e79;
+  --bs-primary-rgb: 31, 78, 121;
+  --bs-body-bg: #f4f6f9;
+  --bs-body-color: #141414;
+  --bs-body-color-rgb: 20, 20, 20;
+  --bs-heading-color: #0b2239;
+  --bs-link-color: #1f4e79;
+  --bs-link-color-rgb: 31, 78, 121;
+  --bs-link-hover-color: #143a5c;
+  --bs-border-color: #dfe3e8;
+  --bs-border-radius: 0.625rem;
+  --bs-font-sans-serif: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --bs-body-font-family: var(--bs-font-sans-serif);
+}
+
+body {
+  margin: 0;
+  background: var(--ms-bg);
+  color: var(--ms-ink);
+  -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 1140px; }
+
+/* ---- Tipografía ---- */
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: 'Montserrat', 'Inter', system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+.muted { color: var(--ms-gray); }
+.eyebrow {
+  font: 700 0.75rem/1 'Montserrat', 'Inter', sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ms-amber);
+}
+.on-dark { color: rgba(255, 255, 255, 0.82); }
+
+/* ---- Foco accesible ---- */
+a:focus-visible, button:focus-visible, .btn:focus-visible, select:focus-visible {
+  outline: 3px solid var(--ms-amber);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* ---- Botones ---- */
+.btn { --bs-btn-border-radius: 0.625rem; font-weight: 700; letter-spacing: 0.01em; }
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #1f4e79;
+  --bs-btn-border-color: #1f4e79;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #143a5c;
+  --bs-btn-hover-border-color: #143a5c;
+  --bs-btn-active-bg: #0e2c47;
+  --bs-btn-active-border-color: #0e2c47;
+  --bs-btn-disabled-bg: #9db4c9;
+  --bs-btn-disabled-border-color: #9db4c9;
+}
+.btn-accent {
+  --bs-btn-color: #1a1200;
+  --bs-btn-bg: #f2a900;
+  --bs-btn-border-color: #f2a900;
+  --bs-btn-hover-color: #1a1200;
+  --bs-btn-hover-bg: #d99700;
+  --bs-btn-hover-border-color: #d99700;
+}
+
+/* ---- Cabecera de página ---- */
+.page-head { background: var(--ms-blue); color: #fff; }
+.page-head h1 { color: #fff; font-size: 2.25rem; line-height: 1.1; margin: 0; }
+
+/* ---- Tarjetas ---- */
+.card {
+  --bs-card-border-color: #dfe3e8;
+  --bs-card-border-radius: 14px;
+  --bs-card-inner-border-radius: 13px;
+  --bs-card-bg: #fff;
+  box-shadow: none;
+}
+
+/* ---- Estados de la orden (etiquetas) ---- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.pill::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pill-warn { background: #fff3d6; color: #8a5a00; }
+.pill-info { background: #e1effa; color: #0b4a7a; }
+.pill-work { background: #fde6d6; color: #9a3f00; }
+.pill-ok   { background: #e4f3e8; color: #14602f; }
+.pill-done { background: #e9ebee; color: #444b55; }
+
+/* ---- Formularios ---- */
+.form-label { font-weight: 600; font-size: 0.875rem; }
+.form-control, .form-select {
+  border: 1px solid #c5ccd4;
+  border-radius: 0.625rem;
+  padding: 0.6rem 0.85rem;
+}
+.form-control::placeholder { color: #7b8490; }
+.form-control:focus, .form-select:focus {
+  border-color: var(--ms-blue);
+  box-shadow: 0 0 0 0.22rem rgba(242, 169, 0, 0.45);
+}
+
+/* ---- Tabla ---- */
+.table { --bs-table-bg: transparent; }
+.table thead th {
+  font: 700 0.6875rem/1 'Montserrat', 'Inter', sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4a5360;
+  background: #f8fafc;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #dfe3e8;
+}
+.table tbody td { padding: 0.9rem 1rem; border-color: #eceff3; }
+.table-hover > tbody > tr:hover > * { --bs-table-bg-state: #f3f8fd; }
+
+/* ---- Pie de página ---- */
+.site-foot { background: #0b2239; color: #c4d0dc; }
+.site-foot strong { color: var(--ms-amber); }

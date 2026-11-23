@@ -1,0 +1,56 @@
+:host {
+  display: block;
+}
+
+.navbar-ms {
+  background: #0b2239;
+  padding: 0.85rem 0;
+}
+
+.navbar-ms .navbar-brand {
+  color: #fff;
+  font-family: 'Montserrat', 'Inter', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-size: 1.2rem;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #f2a900;
+  color: #0b2239;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.navbar-ms .nav-link {
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+}
+
+.navbar-ms .nav-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.navbar-ms .nav-link.is-active {
+  background: #f2a900;
+  color: #0b2239;
+}
+
+.role-tag {
+  display: inline-block;
+  background: #f2a900;
+  color: #0b2239;
+  font: 700 0.6875rem/1 'Montserrat', 'Inter', sans-serif;
+  letter-spacing: 0.1em;
+  padding: 0.35rem 0.55rem;
+  border-radius: 6px;
+}

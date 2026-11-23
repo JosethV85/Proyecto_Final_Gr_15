@@ -1,0 +1,95 @@
+<main class="container py-4">
+  <nav aria-label="Ruta de navegación" class="mb-3 small">
+    <a routerLink="/ordenes">← Volver a las órdenes</a>
+  </nav>
+
+  <div class="card p-4 p-md-5">
+    <h1 class="h3 mb-1">Registrar nueva orden de servicio</h1>
+    <p class="muted mb-4">Los campos marcados con * son obligatorios.</p>
+
+    @if (errorApi(); as e) {
+      <div class="alert alert-danger" role="alert">
+        <strong>{{ e.mensaje }}</strong>
+        @if (e.detalles.length > 0) {
+          <ul class="mb-0 mt-2">
+            @for (d of e.detalles; track d) { <li>{{ d }}</li> }
+          </ul>
+        }
+      </div>
+    }
+
+    <form [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <label class="form-label" for="cliente">Cliente *</label>
+          <select id="cliente" class="form-select" formControlName="clienteId"
+                  [class.is-invalid]="invalido('clienteId')">
+            <option [ngValue]="null" disabled>Seleccione un cliente</option>
+            @for (c of clientes(); track c.id) {
+              <option [ngValue]="c.id">{{ c.nombres }} · DNI {{ c.dni }}</option>
+            }
+          </select>
+          @if (invalido('clienteId')) { <div class="invalid-feedback">Seleccione un cliente.</div> }
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label" for="vehiculo">Vehículo (placa) *</label>
+          <select id="vehiculo" class="form-select" formControlName="vehiculoId"
+                  [class.is-invalid]="invalido('vehiculoId')">
+            <option [ngValue]="null" disabled>
+              {{ formulario.controls.clienteId.value === null ? 'Primero elija un cliente' : 'Seleccione un vehículo' }}
+            </option>
+            @for (v of vehiculos(); track v.id) {
+              <option [ngValue]="v.id">{{ v.placa }} · {{ v.marca }} {{ v.modelo }} ({{ v.anio }})</option>
+            }
+          </select>
+          @if (invalido('vehiculoId')) { <div class="invalid-feedback">Seleccione un vehículo.</div> }
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label" for="mecanico">Mecánico asignado *</label>
+          <select id="mecanico" class="form-select" formControlName="mecanicoId"
+                  [class.is-invalid]="invalido('mecanicoId')">
+            <option [ngValue]="null" disabled>Seleccione un mecánico</option>
+            @for (m of mecanicos(); track m.id) {
+              <option [ngValue]="m.id">{{ m.nombres }}</option>
+            }
+          </select>
+          @if (invalido('mecanicoId')) { <div class="invalid-feedback">Seleccione un mecánico.</div> }
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label" for="fecha">Fecha estimada de entrega *</label>
+          <input id="fecha" type="date" class="form-control" formControlName="fechaEstimadaEntrega"
+                 [min]="hoy" [class.is-invalid]="invalido('fechaEstimadaEntrega')">
+          @if (formulario.controls.fechaEstimadaEntrega.errors?.['required'] && invalido('fechaEstimadaEntrega')) {
+            <div class="invalid-feedback">Indique la fecha estimada de entrega.</div>
+          }
+          @if (formulario.controls.fechaEstimadaEntrega.errors?.['fechaPasada']) {
+            <div class="invalid-feedback">La fecha no puede ser anterior a hoy.</div>
+          }
+        </div>
+
+        <div class="col-12">
+          <label class="form-label" for="descripcion">Descripción del problema reportado *</label>
+          <textarea id="descripcion" rows="4" class="form-control" formControlName="descripcion"
+                    placeholder="Ej.: El auto vibra al frenar y se enciende la luz del motor"
+                    [class.is-invalid]="invalido('descripcion')"></textarea>
+          <div class="d-flex justify-content-between">
+            <div class="invalid-feedback d-block">
+              @if (invalido('descripcion')) { La descripción debe tener entre 10 y 500 caracteres. }
+            </div>
+            <small class="muted">{{ formulario.controls.descripcion.value.length }}/500</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-end gap-2 mt-4">
+        <a class="btn btn-outline-secondary px-4" routerLink="/ordenes">Cancelar</a>
+        <button type="submit" class="btn btn-primary px-4" [disabled]="enviando()">
+          {{ enviando() ? 'Guardando…' : 'Guardar orden' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</main>

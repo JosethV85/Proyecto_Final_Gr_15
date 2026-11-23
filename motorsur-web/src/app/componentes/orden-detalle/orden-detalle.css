@@ -1,0 +1,20 @@
+:host {
+  display: block;
+}
+
+.eyebrow-dark {
+  font: 700 0.75rem/1 'Montserrat', 'Inter', sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #1f4e79;
+}
+
+dt {
+  font-weight: 600;
+  color: #5c6470;
+  margin-bottom: 0.5rem;
+}
+
+dd {
+  margin-bottom: 0.5rem;
+}

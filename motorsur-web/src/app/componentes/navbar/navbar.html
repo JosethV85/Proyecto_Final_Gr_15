@@ -1,0 +1,29 @@
+<nav class="navbar navbar-expand-lg navbar-ms" aria-label="Principal">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/ordenes">
+      <span class="brand-mark">MS</span>
+      MotorSur
+    </a>
+
+    @if (auth.usuario(); as usuario) {
+      <ul class="navbar-nav me-auto flex-row gap-1 ms-4">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/ordenes" routerLinkActive="is-active"
+             [routerLinkActiveOptions]="{ exact: true }">Órdenes</a>
+        </li>
+        @if (puedeCrear()) {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/ordenes/nueva" routerLinkActive="is-active">Nueva orden</a>
+          </li>
+        }
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <span class="text-white small fw-semibold">
+          {{ usuario.nombre }}
+          <span class="role-tag ms-2">{{ usuario.rol }}</span>
+        </span>
+        <button type="button" class="btn btn-outline-light btn-sm px-3" (click)="salir()">Salir</button>
+      </div>
+    }
+  </div>
+</nav>
