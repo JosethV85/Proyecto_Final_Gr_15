@@ -1,0 +1,77 @@
+<main class="container py-4">
+  <button type="button" class="btn btn-link p-0 mb-3 small" (click)="volver()">← Volver</button>
+
+  @if (error()) {
+    <div class="alert alert-danger" role="alert">{{ error() }}</div>
+  }
+
+  @if (cargando()) {
+    <p class="muted">Cargando el historial…</p>
+  }
+
+  @if (vehiculo(); as v) {
+    <div class="card p-4 p-md-5 mb-4">
+      <p class="eyebrow-dark mb-2">Historial de servicios</p>
+      <h1 class="h3 mb-1">{{ v.placa }} · {{ v.marca }} {{ v.modelo }} ({{ v.anio }})</h1>
+      <p class="muted mb-4">Propietario: {{ v.cliente }}</p>
+
+      <div class="row g-3">
+        <div class="col-6 col-md-3">
+          <div class="dato">
+            <span class="dato-num">{{ ordenes().length }}</span>
+            <span class="dato-txt">{{ ordenes().length === 1 ? 'orden de servicio' : 'órdenes de servicio' }}</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="dato">
+            <span class="dato-num">{{ totalRepuestos() | currency: 'PEN' : 'S/ ' }}</span>
+            <span class="dato-txt">en repuestos</span>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="dato">
+            @if (ordenAbierta(); as abierta) {
+              <span class="dato-txt">Orden abierta actualmente</span>
+              <a class="fw-bold" [routerLink]="['/ordenes', abierta.id]">{{ abierta.codigo }}</a>
+              <app-estado-badge [estado]="abierta.estado" />
+            } @else {
+              <span class="dato-txt">Sin órdenes abiertas</span>
+              <span class="fw-semibold">El vehículo no está en el taller.</span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="h5 mb-3">Órdenes registradas</h2>
+
+    <div class="row g-3">
+      @for (o of ordenes(); track o.id) {
+        <div class="col-12">
+          <article class="card p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+              <div class="d-flex align-items-center gap-3">
+                <h3 class="h6 mb-0">{{ o.codigo }}</h3>
+                <app-estado-badge [estado]="o.estado" />
+              </div>
+              <a class="btn btn-outline-primary btn-sm px-3" [routerLink]="['/ordenes', o.id]">Ver orden</a>
+            </div>
+            <p class="mb-2">{{ o.descripcion }}</p>
+            <p class="muted small mb-0">
+              Ingreso: {{ o.fechaIngreso | date: 'dd/MM/yyyy' }}
+              · Entrega estimada: {{ o.fechaEstimadaEntrega | date: 'dd/MM/yyyy' }}
+              · Mecánico: {{ o.mecanico }}
+              @if (o.repuestos.length > 0) {
+                · Repuestos: {{ o.repuestos.length }} ({{ o.totalRepuestos | currency: 'PEN' : 'S/ ' }})
+              }
+            </p>
+          </article>
+        </div>
+      } @empty {
+        <div class="col-12">
+          <div class="card p-5 text-center muted">Este vehículo todavía no tiene órdenes de servicio.</div>
+        </div>
+      }
+    </div>
+  }
+</main>

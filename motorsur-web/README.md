@@ -38,6 +38,8 @@ El backend solo acepta peticiones del origen `http://localhost:4200` (CORS), as�
 | `/ordenes` | `OrdenLista` | Panel con resumen por estado, búsqueda por placa y tabla de órdenes |
 | `/ordenes/nueva` | `OrdenForm` | Registro de una orden: cliente → vehículos del cliente, mecánico, fecha y descripción |
 | `/ordenes/:id` | `OrdenDetalle` | Detalle, botón para avanzar de estado y registro de repuestos con su total |
+| `/vehiculos/:id/historial` | `VehiculoHistorial` | Historial de servicios de un vehículo: todas sus órdenes, total en repuestos y orden abierta (se entra desde «Clientes» o desde el detalle de una orden) |
+| `/clientes` | `ClienteLista` | Clientes con sus vehículos, búsqueda por nombre, DNI o placa, y registro de clientes y vehículos (ADMIN y RECEPCIONISTA) |
 
 Las rutas internas están protegidas con `authGuard`: sin sesión se vuelve a `/login`.
 
@@ -48,8 +50,8 @@ src/app/
 ├── config.ts                 API_URL
 ├── auth/                     auth-guard.ts, auth-interceptor.ts (agrega "Authorization: Bearer <token>")
 ├── modelos/                  orden, cliente, vehiculo, mecanico, usuario, api-error  (interfaces TypeScript)
-├── servicios/                auth-servicio, orden-servicio, cliente-servicio, mecanico-servicio, error-http
-└── componentes/              navbar, login, estado-badge, orden-lista, orden-form, orden-detalle
+├── servicios/                auth-servicio, orden-servicio, cliente-servicio, vehiculo-servicio, mecanico-servicio, error-http
+└── componentes/              navbar, login, estado-badge, orden-lista, orden-form, orden-detalle, cliente-lista, vehiculo-historial
 ```
 
 Cada componente llama a un **servicio**, y el servicio es el único que usa `HttpClient`.

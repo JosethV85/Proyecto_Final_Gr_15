@@ -1,0 +1,42 @@
+:host {
+  display: block;
+}
+
+.search-bar {
+  background: #fff;
+  border-radius: 14px;
+  padding: 0.4rem;
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.search-bar .form-control {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  padding-left: 0.75rem;
+}
+
+.vehiculo-chip {
+  display: inline-block;
+  background: #e6eff8;
+  color: #0b2239;
+  border-radius: 8px;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.875rem;
+}
+
+.chip-link {
+  margin-left: 0.5rem;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  text-decoration: underline;
+}
+
+.form-vehiculo {
+  background: #f8fafc;
+  border: 1px solid #dfe3e8;
+  border-radius: 12px;
+  padding: 1.25rem;
+}

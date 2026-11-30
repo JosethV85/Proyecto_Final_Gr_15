@@ -25,6 +25,11 @@
           <p class="eyebrow-dark mb-2">Orden de servicio</p>
           <h1 class="h3 mb-2">{{ o.codigo }} · {{ o.placa }}</h1>
           <app-estado-badge [estado]="o.estado" />
+          <div class="mt-2">
+            <a class="small fw-semibold" [routerLink]="['/vehiculos', o.vehiculoId, 'historial']">
+              Ver historial del vehículo
+            </a>
+          </div>
         </div>
         @if (siguiente(); as sig) {
           <button type="button" class="btn btn-accent px-4" [disabled]="enviando()" (click)="avanzar()">

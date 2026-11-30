@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { API_URL } from '../config';
-import { Cliente } from '../modelos/cliente';
+import { Cliente, ClienteSolicitud } from '../modelos/cliente';
 import { Vehiculo } from '../modelos/vehiculo';
 
 @Injectable({ providedIn: 'root' })
@@ -12,6 +12,10 @@ export class ClienteServicio {
 
   listar(): Observable<Cliente[]> {
     return this.http.get<Cliente[]>(this.url);
+  }
+
+  crear(solicitud: ClienteSolicitud): Observable<Cliente> {
+    return this.http.post<Cliente>(this.url, solicitud);
   }
 
   vehiculosDe(clienteId: number): Observable<Vehiculo[]> {

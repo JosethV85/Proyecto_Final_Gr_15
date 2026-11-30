@@ -1,0 +1,183 @@
+<header class="page-head">
+  <div class="container py-5">
+    <div class="row align-items-end g-4">
+      <div class="col-lg-6">
+        <p class="eyebrow mb-3">Taller mecánico</p>
+        <h1>Clientes y vehículos</h1>
+        <p class="on-dark fs-5 mb-0 mt-2">Registra a tus clientes y los vehículos que traen al taller</p>
+      </div>
+      <div class="col-lg-6">
+        <div class="search-bar" role="search">
+          <label class="visually-hidden" for="q">Buscar cliente</label>
+          <input id="q" type="search" class="form-control" placeholder="Buscar por nombre, DNI o placa"
+                 (input)="alEscribir($event)" (keyup.enter)="alBuscar()">
+          <button class="btn btn-dark px-4" type="button" (click)="alBuscar()">Buscar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h5 mb-0">
+      {{ clientesVisibles().length }} {{ clientesVisibles().length === 1 ? 'cliente' : 'clientes' }}
+    </h2>
+    @if (puedeRegistrar()) {
+      <button type="button" class="btn btn-primary" (click)="alternarFormCliente()">
+        {{ mostrarFormCliente() ? 'Cancelar' : '+ Nuevo cliente' }}
+      </button>
+    }
+  </div>
+
+  @if (exito()) {
+    <div class="alert alert-success" role="status">{{ exito() }}</div>
+  }
+  @if (errorLista()) {
+    <div class="alert alert-danger" role="alert">{{ errorLista() }}</div>
+  }
+  @if (errorForm(); as e) {
+    <div class="alert alert-danger" role="alert">
+      <strong>{{ e.mensaje }}</strong>
+      @if (e.detalles.length > 0) {
+        <ul class="mb-0 mt-2">
+          @for (d of e.detalles; track d) { <li>{{ d }}</li> }
+        </ul>
+      }
+    </div>
+  }
+
+  <!-- Formulario: nuevo cliente -->
+  @if (mostrarFormCliente()) {
+    <form class="card p-4 mb-4" [formGroup]="formCliente" (ngSubmit)="guardarCliente()" novalidate>
+      <h3 class="h6 mb-3">Registrar nuevo cliente</h3>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label" for="nombres">Nombres y apellidos *</label>
+          <input id="nombres" type="text" class="form-control" formControlName="nombres"
+                 [class.is-invalid]="invalido(formCliente.controls.nombres)">
+          @if (invalido(formCliente.controls.nombres)) {
+            <div class="invalid-feedback">Ingresa al menos 3 caracteres.</div>
+          }
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="dni">DNI *</label>
+          <input id="dni" type="text" inputmode="numeric" maxlength="8" class="form-control"
+                 formControlName="dni" [class.is-invalid]="invalido(formCliente.controls.dni)">
+          @if (invalido(formCliente.controls.dni)) {
+            <div class="invalid-feedback">Debe tener exactamente 8 dígitos.</div>
+          }
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="telefono">Teléfono *</label>
+          <input id="telefono" type="text" inputmode="numeric" maxlength="9" class="form-control"
+                 formControlName="telefono" [class.is-invalid]="invalido(formCliente.controls.telefono)">
+          @if (invalido(formCliente.controls.telefono)) {
+            <div class="invalid-feedback">9 dígitos que empiecen con 9.</div>
+          }
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="correo">Correo electrónico (opcional)</label>
+          <input id="correo" type="email" class="form-control" formControlName="correo"
+                 [class.is-invalid]="invalido(formCliente.controls.correo)">
+          @if (invalido(formCliente.controls.correo)) {
+            <div class="invalid-feedback">Ingresa un correo válido.</div>
+          }
+        </div>
+      </div>
+      <div class="d-flex justify-content-end gap-2 mt-4">
+        <button type="button" class="btn btn-outline-secondary px-4" (click)="alternarFormCliente()">Cancelar</button>
+        <button type="submit" class="btn btn-primary px-4" [disabled]="enviando()">
+          {{ enviando() ? 'Guardando…' : 'Guardar cliente' }}
+        </button>
+      </div>
+    </form>
+  }
+
+  <!-- Lista de clientes con sus vehículos -->
+  <div class="row g-3">
+    @for (c of clientesVisibles(); track c.id) {
+      <div class="col-12">
+        <article class="card p-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+            <div>
+              <h3 class="h5 mb-1">{{ c.nombres }}</h3>
+              <p class="muted small mb-0">
+                DNI {{ c.dni }} · Tel. {{ c.telefono }}@if (c.correo) { · {{ c.correo }} }
+              </p>
+            </div>
+            @if (puedeRegistrar()) {
+              <button type="button" class="btn btn-outline-primary btn-sm px-3"
+                      (click)="alternarFormVehiculo(c.id)">
+                {{ clienteConFormVehiculo() === c.id ? 'Cancelar' : '+ Agregar vehículo' }}
+              </button>
+            }
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            @for (v of vehiculosDe(c.id); track v.id) {
+              <span class="vehiculo-chip">
+                <strong>{{ v.placa }}</strong> · {{ v.marca }} {{ v.modelo }} ({{ v.anio }})
+                <a class="chip-link" [routerLink]="['/vehiculos', v.id, 'historial']">Historial</a>
+              </span>
+            } @empty {
+              <span class="muted small">Este cliente todavía no tiene vehículos registrados.</span>
+            }
+          </div>
+
+          @if (clienteConFormVehiculo() === c.id) {
+            <form class="form-vehiculo mt-4" [formGroup]="formVehiculo" (ngSubmit)="guardarVehiculo(c)" novalidate>
+              <h4 class="h6 mb-3">Registrar vehículo de {{ c.nombres }}</h4>
+              <div class="row g-3">
+                <div class="col-6 col-md-3">
+                  <label class="form-label" [for]="'placa-' + c.id">Placa *</label>
+                  <input [id]="'placa-' + c.id" type="text" maxlength="7" placeholder="ABC-123"
+                         class="form-control text-uppercase" formControlName="placa"
+                         [class.is-invalid]="invalido(formVehiculo.controls.placa)">
+                  @if (invalido(formVehiculo.controls.placa)) {
+                    <div class="invalid-feedback">Formato ABC-123.</div>
+                  }
+                </div>
+                <div class="col-6 col-md-3">
+                  <label class="form-label" [for]="'marca-' + c.id">Marca *</label>
+                  <input [id]="'marca-' + c.id" type="text" class="form-control" formControlName="marca"
+                         [class.is-invalid]="invalido(formVehiculo.controls.marca)">
+                  @if (invalido(formVehiculo.controls.marca)) {
+                    <div class="invalid-feedback">Mínimo 2 caracteres.</div>
+                  }
+                </div>
+                <div class="col-6 col-md-3">
+                  <label class="form-label" [for]="'modelo-' + c.id">Modelo *</label>
+                  <input [id]="'modelo-' + c.id" type="text" class="form-control" formControlName="modelo"
+                         [class.is-invalid]="invalido(formVehiculo.controls.modelo)">
+                  @if (invalido(formVehiculo.controls.modelo)) {
+                    <div class="invalid-feedback">Mínimo 2 caracteres.</div>
+                  }
+                </div>
+                <div class="col-6 col-md-3">
+                  <label class="form-label" [for]="'anio-' + c.id">Año *</label>
+                  <input [id]="'anio-' + c.id" type="number" min="1990" [max]="anioActual" class="form-control"
+                         formControlName="anio" [class.is-invalid]="invalido(formVehiculo.controls.anio)">
+                  @if (invalido(formVehiculo.controls.anio)) {
+                    <div class="invalid-feedback">Entre 1990 y {{ anioActual }}.</div>
+                  }
+                </div>
+              </div>
+              <div class="d-flex justify-content-end mt-3">
+                <button type="submit" class="btn btn-primary px-4" [disabled]="enviando()">
+                  {{ enviando() ? 'Guardando…' : 'Guardar vehículo' }}
+                </button>
+              </div>
+            </form>
+          }
+        </article>
+      </div>
+    } @empty {
+      <div class="col-12">
+        <div class="card p-5 text-center muted">
+          @if (cargando()) { Cargando clientes… } @else { No hay clientes que coincidan con la búsqueda. }
+        </div>
+      </div>
+    }
+  </div>
+</main>
